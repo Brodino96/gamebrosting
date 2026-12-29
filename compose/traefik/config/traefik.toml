@@ -1,0 +1,23 @@
+[entryPoints]
+  [entryPoints.websecure]
+    address = ":443"
+  [entryPoints.traefik]
+    address = ":4040"
+[api]
+  dashboard = true
+
+[ping]
+
+[providers.docker]
+
+[providers]
+  [providers.file]
+    directory = "/etc/traefik/providers"
+    watch = true
+
+[certificatesResolvers.cloudflare.acme]
+  email = "brodino96@gmail.com"
+  storage = "/etc/traefik/acme.json"
+  [certificatesResolvers.cloudflare.acme.dnsChallenge]
+    provider = "cloudflare"
+    delayBeforeCheck = 0

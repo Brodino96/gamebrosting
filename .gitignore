@@ -1,0 +1,8 @@
+/result
+/result-*
+/.direnv
+/.envrc
+/secrets/*.age
+!/secrets/*.age.pub
+*.tmp
+*.qcow2

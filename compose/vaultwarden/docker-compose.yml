@@ -1,0 +1,15 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://pass.brodino.net"
+      ADMIN_TOKEN: "vO#uKzeG#SQ33uNsWbP@dd29^uVb6Mf5"
+    volumes:
+      - ./vw-data/:/data/
+    labels:
+      traefik.enable: true
+      traefik.http.routers.vaultwarden.rule: Host(`pass.brodino.net`)
+      traefik.http.routers.vaultwarden.entryPoints: websecure
+      traefik.http.routers.vaultwarden.tls.certResolver: cloudflare

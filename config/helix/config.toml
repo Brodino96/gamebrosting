@@ -1,0 +1,30 @@
+theme = "transparent"
+[editor]
+line-number = "relative"
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = false
+
+[editor.indent-guides]
+render = true
+
+# Yazi integration
+[keys.normal.C-y]
+# Open the file(s) in the current window
+y = ":sh zellij run -c -f -x 10%% -y 10%% --width 80%% --height 80%% -- bash ~/.config/helix/yazi-picker.sh open \"%{buffer_name}\""
+# Open the file(s) in a vertical pane
+v = ":sh zellij run -c -f -x 10%% -y 10%% --width 80%% --height 80%% -- bash ~/.config/helix/yazi-picker.sh vsplit \"%{buffer_name}\""
+# Open the file(s) in a horizontal pane
+h = ":sh zellij run -c -f -x 10%% -y 10%% --width 80%% --height 80%% -- bash ~/.config/helix/yazi-picker.sh hsplit \"%{buffer_name}\""
+
+# Gitui integration
+[keys.normal.space.g]
+c = "changed_file_picker"
+g = ":sh zellij run -c -f -x 10%% -y 10%% --width 80%% --height 80%% -- gitui"
+
+[keys.insert]
+C-space = "completion"

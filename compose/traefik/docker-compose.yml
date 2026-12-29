@@ -1,0 +1,17 @@
+services:
+  traefik:
+    container_name: traefik
+    image: traefik:latest
+    restart: unless-stopped
+    command:
+      - --serversTransport.insecureSkipVerify=true
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    network_mode: host
+    volumes:
+      - ./config/:/etc/traefik/
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - CF_DNS_API_TOKEN=kbStoqE87dYhRCMrhft41idQLn68iyv8Wvf3O8KU
+      #- CF_DNS_API_TOKEN=swSWu7W1uL132Db7NOTrJFZUbhth2PCnP8gR-d6Z
+    labels:
+      traefik.enable: false
