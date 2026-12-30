@@ -2,6 +2,23 @@
   inherit (lib) concatLists concatMapStringsSep mapAttrs' mapAttrsToList mkEnableOption mkIf mkOption nameValuePair types;
   cfg = config.gamebrosting.compose;
 
+  gamebrosting.compose = {
+    enable = true;
+    stacks = {
+      traefik = {
+        sourceDir = "../../compose/traefik";
+        composeFiles = [ "docker-compose.yml" ];
+        secretEnvFiles = [ config.sops.templates."traefik-env".path ];
+      };
+
+      vaultwarden = {
+        sourceDir = "../../compose/vaultwarden";
+        composeFiles = [ "docker-compose.yml" ];
+        secretEnvFiles = [ config.sops.templates."vaultwarden-env".path ];
+      };
+    };
+  };
+
   stackModule = types.submodule ({name, ...}: {
     options = {
       enable = mkEnableOption "Docker Compose stack" // {default = true;};

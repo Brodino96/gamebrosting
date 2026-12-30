@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       DOMAIN: "https://pass.brodino.net"
-      ADMIN_TOKEN: "vO#uKzeG#SQ33uNsWbP@dd29^uVb6Mf5"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:?required}"
     volumes:
       - ./vw-data/:/data/
     labels:
