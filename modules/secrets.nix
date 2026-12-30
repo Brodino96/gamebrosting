@@ -39,5 +39,13 @@
         CLOUDFLARE_API_TOKEN='${config.sops.placeholder.cloudflare_ddns_api_token}'
       '';
     };
+    templates."grafana-env" = {
+      owner = "root";
+      group = "root";
+      mode = "0400";
+      content = ''
+        GF_SECURITY_ADMIN_PASSWORD='${config.sops.placeholder.grafana_admin_password}'
+      '';
+    };
   };
 }
