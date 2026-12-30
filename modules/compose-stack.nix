@@ -16,6 +16,12 @@
         composeFiles = [ "docker-compose.yml" ];
         secretEnvFiles = [ config.sops.templates."vaultwarden-env".path ];
       };
+
+      cloduflare-ddns = {
+        sourceDir = "../../compose/cloduflare-ddns";
+        composeFiles = [ "docker-compose.yml" ];
+        secretEnvFiles = [ config.sops.templates."cloduflare-ddns-env".path ];
+      };
     };
   };
 

@@ -20,7 +20,7 @@
       group = "root";
       mode = "0400";
       content = ''
-        CF_DNS_API_TOKEN='${config.sops.placeholder.cloudflare_dns_api_token}'
+        CF_DNS_API_TOKEN='${config.sops.placeholder.traefik_cloudflare_dns_api_token}'
       ''
     };
     templates."vaultwarden-env" = {
@@ -29,6 +29,14 @@
       mode = "0400";
       content = ''
         ADMIN_TOKEN='${config.sops.placeholder.vaultwarden_admin_token}'
+      '';
+    };
+    templates."cloduflare-ddns-env" = {
+      owner = "root";
+      group = "root";
+      mode = "0400";
+      content = ''
+        CLOUDFLARE_API_TOKEN='${config.sops.placeholder.cloudflare_ddns_api_token}'
       '';
     };
   };
